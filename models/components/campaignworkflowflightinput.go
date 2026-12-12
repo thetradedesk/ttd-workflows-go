@@ -12,6 +12,7 @@ type CampaignWorkflowFlightInput struct {
 	EndDateExclusiveUTC             *time.Time `json:"endDateExclusiveUTC,omitempty"`
 	BudgetInAdvertiserCurrency      float64    `json:"budgetInAdvertiserCurrency"`
 	BudgetInImpressions             *int64     `json:"budgetInImpressions,omitempty"`
+	BudgetInOutcomes                *int64     `json:"budgetInOutcomes,omitempty"`
 	DailyTargetInAdvertiserCurrency *float64   `json:"dailyTargetInAdvertiserCurrency,omitempty"`
 	DailyTargetInImpressions        *int64     `json:"dailyTargetInImpressions,omitempty"`
 }
@@ -53,6 +54,13 @@ func (c *CampaignWorkflowFlightInput) GetBudgetInImpressions() *int64 {
 		return nil
 	}
 	return c.BudgetInImpressions
+}
+
+func (c *CampaignWorkflowFlightInput) GetBudgetInOutcomes() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.BudgetInOutcomes
 }
 
 func (c *CampaignWorkflowFlightInput) GetDailyTargetInAdvertiserCurrency() *float64 {
