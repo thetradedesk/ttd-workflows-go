@@ -83,7 +83,8 @@ func main() {
                 CrossixAudienceQualityIndex: ttdworkflows.Pointer(true),
                 IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(false),
                 CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                NewBuyerTargetValue: nil,
+                PharmaOptimization: ttdworkflows.Pointer(true),
+                NewBuyerTargetValue: ttdworkflows.Pointer[int](960101),
             },
             TertiaryGoal: &components.CampaignWorkflowROIGoalInput{
                 MaximizeReach: ttdworkflows.Pointer(false),
@@ -102,7 +103,8 @@ func main() {
                 CrossixAudienceQualityIndex: ttdworkflows.Pointer(false),
                 IqviaAudienceQualityIndexAndCostPerTarget: nil,
                 CrossixCostPerTarget: ttdworkflows.Pointer(false),
-                NewBuyerTargetValue: ttdworkflows.Pointer[int](960101),
+                PharmaOptimization: ttdworkflows.Pointer(false),
+                NewBuyerTargetValue: ttdworkflows.Pointer[int](412835),
             },
             AdvertiserID: "<id>",
             Name: "<value>",
@@ -128,7 +130,8 @@ func main() {
                 CrossixAudienceQualityIndex: ttdworkflows.Pointer(true),
                 IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(true),
                 CrossixCostPerTarget: ttdworkflows.Pointer(false),
-                NewBuyerTargetValue: ttdworkflows.Pointer[int](412835),
+                PharmaOptimization: ttdworkflows.Pointer(true),
+                NewBuyerTargetValue: ttdworkflows.Pointer[int](743337),
             },
             StartDateInUtc: nil,
             Budget: &components.CampaignCreateWorkflowBudgetInput{
@@ -139,10 +142,12 @@ func main() {
                 DailyTargetInImpressions: ttdworkflows.Pointer[int64](784985),
             },
             CampaignIncrementalReachSetting: &components.CampaignCreateWorkflowIncrementalReachCampaignSetting{
-                ISpotReachSetting: &components.IncrementalReachBrandInput{
+                ISpotReachSetting: &components.ISpotReachSettingInput{
                     ID: ttdworkflows.Pointer[int](787894),
                     Name: ttdworkflows.Pointer("<value>"),
                     IsActive: ttdworkflows.Pointer(false),
+                    IsVideoEnabled: ttdworkflows.Pointer(true),
+                    IsAudioEnabled: ttdworkflows.Pointer(false),
                 },
                 RealyticsReachSetting: &components.RealyticsReachSettingInput{
                     ID: ttdworkflows.Pointer[int](859221),
@@ -162,6 +167,27 @@ func main() {
                     IsActive: ttdworkflows.Pointer(true),
                 },
             },
+            PharmaOptimizationGoalSettings: []components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                    GoalPriority: components.GoalPriorityInputPrimary,
+                    MetricWeights: []components.CampaignWorkflowPharmaOptimizationGoalMetricWeightInput{},
+                },
+            },
+            CampaignRetailBrandSettings: &components.KokaiCampaignRetailBrandSettingsInput{
+                BrandIds: []int64{
+                    299549,
+                    607060,
+                },
+                OptInRetailSeedRecommendation: &components.BooleanNullableOptionalInput{
+                    Value: nil,
+                },
+                OtherBrandNames: []string{
+                    "<value 1>",
+                    "<value 2>",
+                },
+            },
+            OutcomeGoalType: components.OutcomeGoalTypeInputClicks.ToPointer(),
+            EnableSpendProtection: ttdworkflows.Pointer(true),
         },
         AdvancedInput: &components.CampaignCreateWorkflowAdvancedInput{
             PurchaseOrderNumber: nil,
@@ -171,11 +197,19 @@ func main() {
                     EndDateExclusiveUTC: types.MustNewTimeFromString("2023-05-12T16:41:56.386Z"),
                     BudgetInAdvertiserCurrency: 5904.11,
                     BudgetInImpressions: nil,
+                    BudgetInOutcomes: ttdworkflows.Pointer[int64](560435),
                     DailyTargetInAdvertiserCurrency: ttdworkflows.Pointer[float64](6112.24),
                     DailyTargetInImpressions: ttdworkflows.Pointer[int64](333131),
                 },
             },
             IncludeDefaultsFromAdvertiser: ttdworkflows.Pointer(false),
+            AssociatedBidLists: []components.CampaignWorkflowAssociateBidListInput{
+                components.CampaignWorkflowAssociateBidListInput{
+                    BidListID: "<id>",
+                    IsEnabled: ttdworkflows.Pointer(true),
+                    IsCampaignDefault: ttdworkflows.Pointer(false),
+                },
+            },
             PassThroughFeeCard: &components.CampaignCreateWorkflowPassThroughFeeCardInput{
                 StartDateUtc: types.MustNewTimeFromString("2023-03-18T04:39:08.387Z"),
                 PassThroughFees: []components.CampaignCreatePassThroughFeesInput{
@@ -211,7 +245,9 @@ func main() {
                     BaseBidCPMInAdvertiserCurrency: ttdworkflows.Pointer[float64](1136.89),
                     MaxBidCPMInAdvertiserCurrency: ttdworkflows.Pointer[float64](6950.27),
                     AudienceTargeting: &components.AdGroupWorkflowAudienceTargetingInput{
-                        AudienceID: ttdworkflows.Pointer("<id>"),
+                        AudienceID: &components.StringWorkflowsOptional{
+                            Value: ttdworkflows.Pointer("<value>"),
+                        },
                         AudienceAcceleratorExclusionsEnabled: ttdworkflows.Pointer(false),
                         AudienceBoosterEnabled: ttdworkflows.Pointer(true),
                         AudienceExcluderEnabled: ttdworkflows.Pointer(false),
@@ -237,14 +273,161 @@ func main() {
                         VcpmInAdvertiserCurrency: ttdworkflows.Pointer[float64](7123.95),
                         CpcvInAdvertiserCurrency: ttdworkflows.Pointer[float64](6233.72),
                         MiaozhenOTPInPercent: ttdworkflows.Pointer[float64](8437.22),
-                    },
-                    CreativeIds: []string{
-                        "<value 1>",
+                        NewBuyerTargetValue: ttdworkflows.Pointer[int](537889),
                     },
                     AssociatedBidLists: []components.AdGroupWorkflowAssociateBidListInput{
                         components.AdGroupWorkflowAssociateBidListInput{
                             BidListID: "<id>",
                             IsEnabled: ttdworkflows.Pointer(true),
+                            IsDefaultForDimension: ttdworkflows.Pointer(false),
+                        },
+                    },
+                    CreativeIds: []string{
+                        "<value 1>",
+                    },
+                    CustomLabels: []string{
+                        "<value 1>",
+                    },
+                    OwnedBidLists: []components.AdGroupCreateWorkflowOwnedBidListInput{
+                        components.AdGroupCreateWorkflowOwnedBidListInput{
+                            Name: nil,
+                            AdjustmentType: components.BidListAdjustmentTypeExclusion.ToPointer(),
+                            ResolutionType: components.MultipleMatchResolutionTypeSingleMatchOnly.ToPointer(),
+                            Dimensions: []components.BidListDimension{
+                                components.BidListDimensionHasAdLoadCategoryID,
+                            },
+                            BidLines: []components.BidLineCreateInput{
+                                components.BidLineCreateInput{
+                                    AdFormatID: ttdworkflows.Pointer("<id>"),
+                                    DomainFragment: ttdworkflows.Pointer("<value>"),
+                                    UniversalCategoryTaxonomyID: ttdworkflows.Pointer("<id>"),
+                                    Browser: components.BrowserFirefox.ToPointer(),
+                                    BrowserID: components.BrowserInputEdge.ToPointer(),
+                                    CarrierID: ttdworkflows.Pointer("<id>"),
+                                    DeviceModelID: ttdworkflows.Pointer[int](536943),
+                                    DeviceType: components.DeviceTypeMobile.ToPointer(),
+                                    GeoSegmentID: ttdworkflows.Pointer("<id>"),
+                                    HourOfWeek: ttdworkflows.Pointer[int](736562),
+                                    LanguageID: nil,
+                                    OsName: ttdworkflows.Pointer("<value>"),
+                                    PrivateContractID: ttdworkflows.Pointer("<id>"),
+                                    RecencyWindowInMinutes: &components.Int32Range{
+                                        Min: ttdworkflows.Pointer[int](535740),
+                                        Max: ttdworkflows.Pointer[int](274160),
+                                    },
+                                    RenderingContext: components.RenderingContextInApp.ToPointer(),
+                                    SupplyVendorID: ttdworkflows.Pointer("<id>"),
+                                    TemperatureBucketInCelsius: &components.DecimalRange{
+                                        Min: ttdworkflows.Pointer[float64](8572.83),
+                                        Max: ttdworkflows.Pointer[float64](8294.92),
+                                    },
+                                    AdsTxtSellerType: components.AdsTxtSellerTypeUnauthorized.ToPointer(),
+                                    VideoMutedState: components.VideoMutedStateAlwaysAutoMuted.ToPointer(),
+                                    VideoPlaybackType: components.VideoPlaybackTypeAccompanyingContent.ToPointer(),
+                                    VideoPlayerSize: components.VideoPlayerSizeInBanner.ToPointer(),
+                                    VideoQuality: components.VideoQualityUnknown.ToPointer(),
+                                    VideoSkippability: components.VideoSkippabilityNotSkippable.ToPointer(),
+                                    FactualProximityTarget: &components.FactualProximityTargetInput{
+                                        TargetingCodeID: ttdworkflows.Pointer[int](29601),
+                                        DesignID: ttdworkflows.Pointer[int](505888),
+                                    },
+                                    ImpressionPlacementValue: ttdworkflows.Pointer("<value>"),
+                                    VideoTruthScoreRange: &components.DecimalRange{
+                                        Min: ttdworkflows.Pointer[float64](5904.11),
+                                        Max: nil,
+                                    },
+                                    VideoViewabilityScoreRange: &components.DecimalRange{
+                                        Min: ttdworkflows.Pointer[float64](6112.24),
+                                        Max: ttdworkflows.Pointer[float64](3331.31),
+                                    },
+                                    DisplayViewabilityScoreRange: &components.DecimalRange{
+                                        Min: nil,
+                                        Max: ttdworkflows.Pointer[float64](1979.77),
+                                    },
+                                    Peer39LanguageID: ttdworkflows.Pointer("<id>"),
+                                    DoubleVerifyBotAvoidanceCategory: components.DoubleVerifyBotAvoidanceFraudInvalid.ToPointer(),
+                                    ContextualAppCategoryID: ttdworkflows.Pointer("<id>"),
+                                    PublisherID: ttdworkflows.Pointer("<id>"),
+                                    IntegralViewabilityCategoryID: ttdworkflows.Pointer("<id>"),
+                                    IntegralViewabilityCategory: components.IntegralViewabilityInputInView60.ToPointer(),
+                                    IntegralVideoViewabilityCategoryID: ttdworkflows.Pointer("<id>"),
+                                    IntegralVideoViewabilityCategory: components.IntegralVideoViewabilityInputInView40.ToPointer(),
+                                    DoubleVerifyViewabilityCategory: components.DoubleVerifyDisplayViewabilityTop50.ToPointer(),
+                                    DoubleVerifyVideoViewabilityCategory: components.DoubleVerifyVideoViewabilityViewability55.ToPointer(),
+                                    Peer39ViewabilityCategoryID: ttdworkflows.Pointer("<id>"),
+                                    Peer39ViewabilityCategory: components.Peer39ViewabilityInputTop80.ToPointer(),
+                                    VideoCompletionRateScoreRange: &components.DecimalRange{
+                                        Min: ttdworkflows.Pointer[float64](7642.68),
+                                        Max: ttdworkflows.Pointer[float64](2157.08),
+                                    },
+                                    InternetConnectionInput: components.InternetConnectionTypeInputCellularNetworkUnknown.ToPointer(),
+                                    InternetConnectionTypeID: components.InternetConnectionTypeInputCellularNetworkUnknown.ToPointer(),
+                                    InternetConnection: components.InternetConnectionTypeCellularNetworkUnknown.ToPointer(),
+                                    RtbAsiaPageQualityCategory: components.RTBAsiaViewabilityBlockHighRisk.ToPointer(),
+                                    RtbAsiaVideoPageQualityCategory: components.RTBAsiaViewabilityBlockHighRisk.ToPointer(),
+                                    SupplyPathOptimizationListID: nil,
+                                    MarketType: components.MarketTypeBidListUnknown.ToPointer(),
+                                    WeatherCondition: components.WeatherConditionSquall.ToPointer(),
+                                    FrequencyAdjustment: &components.FrequencyAdjustmentInput{
+                                        CounterID: ttdworkflows.Pointer("<id>"),
+                                        TimesShown: &components.Int32Range{
+                                            Min: ttdworkflows.Pointer[int](120180),
+                                            Max: ttdworkflows.Pointer[int](886945),
+                                        },
+                                    },
+                                    SellerDomain: ttdworkflows.Pointer("<value>"),
+                                    DigitalOutOfHomeVenueTypeID: nil,
+                                    NativePlacementType: components.NativePlacementTypeInsideContent.ToPointer(),
+                                    NativeContextType: components.NativeContextTypeContentUnclassified.ToPointer(),
+                                    IdiosyncraticSegment: components.IdiosyncraticSegmentLightTvViewers2.ToPointer(),
+                                    TencentPageQualityCategory: components.TencentPageQualityInputBlockHighRisk.ToPointer(),
+                                    DomainClassID: ttdworkflows.Pointer[int](681933),
+                                    GeofenceThirdPartyDataAndBrand: &components.GeofenceThirdPartyDataAndBrandInput{
+                                        DataID: ttdworkflows.Pointer[int64](828812),
+                                        BrandID: ttdworkflows.Pointer("<id>"),
+                                    },
+                                    GenreID: ttdworkflows.Pointer("<id>"),
+                                    Livestream: components.LivestreamLive.ToPointer(),
+                                    ProductionQuality: components.ProductionQualityProsumer.ToPointer(),
+                                    ProductionQualityID: components.ProductionQualityInputUserGeneratedContent.ToPointer(),
+                                    ContentRatingID: ttdworkflows.Pointer("<id>"),
+                                    ContentDuration: components.ContentDurationUnknown.ToPointer(),
+                                    QualityScoreRange: &components.DecimalRange{
+                                        Min: ttdworkflows.Pointer[float64](623.63),
+                                        Max: ttdworkflows.Pointer[float64](1136.89),
+                                    },
+                                    AtmosphericCondition: components.AtmosphericConditionVeryHighForecast.ToPointer(),
+                                    MarketplaceID: ttdworkflows.Pointer("<id>"),
+                                    AudienceReachPercentageTier: components.AudienceReachPercentageTierTier3.ToPointer(),
+                                    ContentTransparency: components.ContentTransparencyTransparent.ToPointer(),
+                                    FullReferrerURL: components.FullReferrerURLDomainOnly.ToPointer(),
+                                    LikelyRefreshRate: components.LikelyRefreshRateUnknown.ToPointer(),
+                                    Rewarded: components.RewardedUnknown.ToPointer(),
+                                    FeedID: ttdworkflows.Pointer[int](546130),
+                                    LiveEventID: ttdworkflows.Pointer("<id>"),
+                                    LiveEventTypeID: ttdworkflows.Pointer("<id>"),
+                                    ExtendedZipCodeGroupSegmentThirdPartyDataID: ttdworkflows.Pointer[int64](547390),
+                                    ContentLanguageID: ttdworkflows.Pointer("<id>"),
+                                    AdToContentRatioRange: &components.DecimalRange{
+                                        Min: ttdworkflows.Pointer[float64](1967.8),
+                                        Max: ttdworkflows.Pointer[float64](7952.75),
+                                    },
+                                    AdsInViewRange: &components.DecimalRange{
+                                        Min: ttdworkflows.Pointer[float64](8970.99),
+                                        Max: nil,
+                                    },
+                                    BidAdjustment: ttdworkflows.Pointer[float64](902.45),
+                                    VolumeControlPriority: components.VolumeControlPriorityOne.ToPointer(),
+                                    MaxBid: nil,
+                                },
+                            },
+                            Source: components.BidListSourceSystemAutoForCommitmentTargeting.ToPointer(),
+                            AssociateBehavior: components.BidListAssociateBehaviorAssociateAndEnable.ToPointer(),
+                            DimensionConfig: &components.BidListDimensionOptionsInput{
+                                Geo: &components.GeoBidListOptionsInput{
+                                    LocationContextType: components.LocationContextTypeInputRealtime.ToPointer(),
+                                },
+                            },
                             IsDefaultForDimension: ttdworkflows.Pointer(false),
                         },
                     },
@@ -425,7 +608,8 @@ func main() {
                 CrossixAudienceQualityIndex: ttdworkflows.Pointer(true),
                 IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(true),
                 CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                NewBuyerTargetValue: ttdworkflows.Pointer[int](869267),
+                PharmaOptimization: ttdworkflows.Pointer(false),
+                NewBuyerTargetValue: ttdworkflows.Pointer[int](287698),
             },
             TertiaryGoal: &components.CampaignWorkflowROIGoalInput{
                 MaximizeReach: ttdworkflows.Pointer(true),
@@ -444,7 +628,8 @@ func main() {
                 CrossixAudienceQualityIndex: ttdworkflows.Pointer(false),
                 IqviaAudienceQualityIndexAndCostPerTarget: nil,
                 CrossixCostPerTarget: ttdworkflows.Pointer(false),
-                NewBuyerTargetValue: ttdworkflows.Pointer[int](113952),
+                PharmaOptimization: ttdworkflows.Pointer(true),
+                NewBuyerTargetValue: ttdworkflows.Pointer[int](651746),
             },
             Name: ttdworkflows.Pointer("<value>"),
             PrimaryChannel: components.CampaignChannelTypeDisplay.ToPointer(),
@@ -465,11 +650,23 @@ func main() {
                 CrossixAudienceQualityIndex: ttdworkflows.Pointer(true),
                 IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(true),
                 CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                NewBuyerTargetValue: ttdworkflows.Pointer[int](723722),
+                PharmaOptimization: ttdworkflows.Pointer(true),
+                NewBuyerTargetValue: ttdworkflows.Pointer[int](776250),
             },
             StartDateInUtc: types.MustNewTimeFromString("2024-02-29T10:31:50.069Z"),
             Budget: &components.CampaignUpdateWorkflowBudgetInput{
                 PacingMode: components.CampaignPacingModePaceAsSoonAsPossible,
+            },
+            PharmaOptimizationGoalSettingUpdates: []components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                    GoalPriority: components.GoalPriorityInputTertiary,
+                    MetricWeights: []components.CampaignWorkflowPharmaOptimizationGoalMetricWeightInput{
+                        components.CampaignWorkflowPharmaOptimizationGoalMetricWeightInput{
+                            MetricType: components.PharmaOptimizationGoalMetricTypeInputIqviaCostPerTarget,
+                            Weight: 8554.35,
+                        },
+                    },
+                },
             },
         },
         AdvancedInput: &components.CampaignUpdateWorkflowAdvancedInput{
@@ -579,7 +776,8 @@ func main() {
                         CrossixAudienceQualityIndex: ttdworkflows.Pointer(false),
                         IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(false),
                         CrossixCostPerTarget: nil,
-                        NewBuyerTargetValue: ttdworkflows.Pointer[int](38368),
+                        PharmaOptimization: ttdworkflows.Pointer(false),
+                        NewBuyerTargetValue: nil,
                     },
                     TertiaryGoal: &components.CampaignWorkflowROIGoalInput{
                         MaximizeReach: ttdworkflows.Pointer(false),
@@ -598,7 +796,8 @@ func main() {
                         CrossixAudienceQualityIndex: ttdworkflows.Pointer(false),
                         IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(false),
                         CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                        NewBuyerTargetValue: ttdworkflows.Pointer[int](373225),
+                        PharmaOptimization: ttdworkflows.Pointer(true),
+                        NewBuyerTargetValue: ttdworkflows.Pointer[int](966290),
                     },
                     AdvertiserID: "<id>",
                     Name: "<value>",
@@ -625,7 +824,8 @@ func main() {
                         CrossixAudienceQualityIndex: nil,
                         IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(false),
                         CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                        NewBuyerTargetValue: ttdworkflows.Pointer[int](355878),
+                        PharmaOptimization: ttdworkflows.Pointer(true),
+                        NewBuyerTargetValue: ttdworkflows.Pointer[int](240701),
                     },
                     StartDateInUtc: types.MustNewTimeFromString("2025-09-26T21:06:42.946Z"),
                     Budget: &components.CampaignCreateWorkflowBudgetInput{
@@ -636,10 +836,12 @@ func main() {
                         DailyTargetInImpressions: ttdworkflows.Pointer[int64](726807),
                     },
                     CampaignIncrementalReachSetting: &components.CampaignCreateWorkflowIncrementalReachCampaignSetting{
-                        ISpotReachSetting: &components.IncrementalReachBrandInput{
+                        ISpotReachSetting: &components.ISpotReachSettingInput{
                             ID: ttdworkflows.Pointer[int](178346),
                             Name: ttdworkflows.Pointer("<value>"),
                             IsActive: ttdworkflows.Pointer(true),
+                            IsVideoEnabled: ttdworkflows.Pointer(true),
+                            IsAudioEnabled: ttdworkflows.Pointer(true),
                         },
                         RealyticsReachSetting: &components.RealyticsReachSettingInput{
                             ID: ttdworkflows.Pointer[int](268786),
@@ -664,6 +866,33 @@ func main() {
                             IsActive: ttdworkflows.Pointer(true),
                         },
                     },
+                    PharmaOptimizationGoalSettings: []components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                        components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                            GoalPriority: components.GoalPriorityInputTertiary,
+                            MetricWeights: []components.CampaignWorkflowPharmaOptimizationGoalMetricWeightInput{
+                                components.CampaignWorkflowPharmaOptimizationGoalMetricWeightInput{
+                                    MetricType: components.PharmaOptimizationGoalMetricTypeInputCrossixCostPerTarget,
+                                    Weight: 2524.41,
+                                },
+                            },
+                        },
+                    },
+                    CampaignRetailBrandSettings: &components.KokaiCampaignRetailBrandSettingsInput{
+                        BrandIds: []int64{
+                            578175,
+                            323038,
+                            169634,
+                        },
+                        OptInRetailSeedRecommendation: &components.BooleanNullableOptionalInput{
+                            Value: ttdworkflows.Pointer(false),
+                        },
+                        OtherBrandNames: []string{
+                            "<value 1>",
+                            "<value 2>",
+                        },
+                    },
+                    OutcomeGoalType: components.OutcomeGoalTypeInputVideoCompletedViews.ToPointer(),
+                    EnableSpendProtection: ttdworkflows.Pointer(false),
                 },
                 AdvancedInput: &components.CampaignCreateWorkflowAdvancedInput{
                     PurchaseOrderNumber: ttdworkflows.Pointer("<value>"),
@@ -673,11 +902,19 @@ func main() {
                             EndDateExclusiveUTC: types.MustNewTimeFromString("2024-01-18T07:43:56.299Z"),
                             BudgetInAdvertiserCurrency: 8219.9,
                             BudgetInImpressions: ttdworkflows.Pointer[int64](76925),
+                            BudgetInOutcomes: ttdworkflows.Pointer[int64](399808),
                             DailyTargetInAdvertiserCurrency: ttdworkflows.Pointer[float64](9309.03),
                             DailyTargetInImpressions: ttdworkflows.Pointer[int64](152838),
                         },
                     },
                     IncludeDefaultsFromAdvertiser: ttdworkflows.Pointer(false),
+                    AssociatedBidLists: []components.CampaignWorkflowAssociateBidListInput{
+                        components.CampaignWorkflowAssociateBidListInput{
+                            BidListID: "<id>",
+                            IsEnabled: nil,
+                            IsCampaignDefault: ttdworkflows.Pointer(false),
+                        },
+                    },
                     PassThroughFeeCard: &components.CampaignCreateWorkflowPassThroughFeeCardInput{
                         StartDateUtc: types.MustNewTimeFromString("2024-07-24T11:58:59.190Z"),
                         PassThroughFees: []components.CampaignCreatePassThroughFeesInput{
@@ -713,7 +950,9 @@ func main() {
                             BaseBidCPMInAdvertiserCurrency: ttdworkflows.Pointer[float64](694.78),
                             MaxBidCPMInAdvertiserCurrency: ttdworkflows.Pointer[float64](6084.4),
                             AudienceTargeting: &components.AdGroupWorkflowAudienceTargetingInput{
-                                AudienceID: ttdworkflows.Pointer("<id>"),
+                                AudienceID: &components.StringWorkflowsOptional{
+                                    Value: ttdworkflows.Pointer("<value>"),
+                                },
                                 AudienceAcceleratorExclusionsEnabled: ttdworkflows.Pointer(true),
                                 AudienceBoosterEnabled: ttdworkflows.Pointer(false),
                                 AudienceExcluderEnabled: ttdworkflows.Pointer(true),
@@ -739,10 +978,7 @@ func main() {
                                 VcpmInAdvertiserCurrency: ttdworkflows.Pointer[float64](8383.69),
                                 CpcvInAdvertiserCurrency: ttdworkflows.Pointer[float64](4755.8),
                                 MiaozhenOTPInPercent: ttdworkflows.Pointer[float64](4575.86),
-                            },
-                            CreativeIds: []string{
-                                "<value 1>",
-                                "<value 2>",
+                                NewBuyerTargetValue: ttdworkflows.Pointer[int](453757),
                             },
                             AssociatedBidLists: []components.AdGroupWorkflowAssociateBidListInput{
                                 components.AdGroupWorkflowAssociateBidListInput{
@@ -751,6 +987,16 @@ func main() {
                                     IsDefaultForDimension: ttdworkflows.Pointer(false),
                                 },
                             },
+                            CreativeIds: []string{
+                                "<value 1>",
+                                "<value 2>",
+                            },
+                            CustomLabels: []string{
+                                "<value 1>",
+                                "<value 2>",
+                                "<value 3>",
+                            },
+                            OwnedBidLists: nil,
                             Name: ttdworkflows.Pointer("<value>"),
                             Channel: components.AdGroupChannelDisplay,
                             FunnelLocation: components.AdGroupFunnelLocationAwareness,
@@ -939,7 +1185,8 @@ func main() {
                         CrossixAudienceQualityIndex: nil,
                         IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(false),
                         CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                        NewBuyerTargetValue: ttdworkflows.Pointer[int](178803),
+                        PharmaOptimization: ttdworkflows.Pointer(false),
+                        NewBuyerTargetValue: ttdworkflows.Pointer[int](201033),
                     },
                     TertiaryGoal: &components.CampaignWorkflowROIGoalInput{
                         MaximizeReach: ttdworkflows.Pointer(false),
@@ -958,7 +1205,8 @@ func main() {
                         CrossixAudienceQualityIndex: ttdworkflows.Pointer(false),
                         IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(false),
                         CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                        NewBuyerTargetValue: ttdworkflows.Pointer[int](784776),
+                        PharmaOptimization: ttdworkflows.Pointer(false),
+                        NewBuyerTargetValue: ttdworkflows.Pointer[int](83180),
                     },
                     Name: ttdworkflows.Pointer("<value>"),
                     PrimaryChannel: components.CampaignChannelTypeNone.ToPointer(),
@@ -979,11 +1227,18 @@ func main() {
                         CrossixAudienceQualityIndex: ttdworkflows.Pointer(false),
                         IqviaAudienceQualityIndexAndCostPerTarget: ttdworkflows.Pointer(true),
                         CrossixCostPerTarget: ttdworkflows.Pointer(true),
-                        NewBuyerTargetValue: ttdworkflows.Pointer[int](785673),
+                        PharmaOptimization: nil,
+                        NewBuyerTargetValue: ttdworkflows.Pointer[int](554651),
                     },
                     StartDateInUtc: types.MustNewTimeFromString("2023-01-13T23:06:05.083Z"),
                     Budget: &components.CampaignUpdateWorkflowBudgetInput{
                         PacingMode: components.CampaignPacingModePaceAsSoonAsPossible,
+                    },
+                    PharmaOptimizationGoalSettingUpdates: []components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                        components.CampaignWorkflowPharmaOptimizationGoalSettingInput{
+                            GoalPriority: components.GoalPriorityInputTertiary,
+                            MetricWeights: []components.CampaignWorkflowPharmaOptimizationGoalMetricWeightInput{},
+                        },
                     },
                 },
                 AdvancedInput: &components.CampaignUpdateWorkflowAdvancedInput{

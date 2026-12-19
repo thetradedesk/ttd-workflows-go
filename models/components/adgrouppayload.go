@@ -3,7 +3,8 @@
 package components
 
 type AdGroupPayload struct {
-	AdGroup *AdGroupWorkflow `json:"adGroup,omitempty"`
+	AdGroup   *AdGroupWorkflow `json:"adGroup,omitempty"`
+	AdGroupID *string          `json:"adGroupId,omitempty"`
 }
 
 func (a *AdGroupPayload) GetAdGroup() *AdGroupWorkflow {
@@ -11,4 +12,11 @@ func (a *AdGroupPayload) GetAdGroup() *AdGroupWorkflow {
 		return nil
 	}
 	return a.AdGroup
+}
+
+func (a *AdGroupPayload) GetAdGroupID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.AdGroupID
 }
