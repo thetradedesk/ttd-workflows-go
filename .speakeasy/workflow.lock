@@ -1,9 +1,9 @@
-speakeasyVersion: 1.761.9
+speakeasyVersion: 1.814.7
 sources:
     Workflows API:
         sourceNamespace: workflows-api
-        sourceRevisionDigest: sha256:ca9f352f8d4b84c1878e6da0ecba88c244469ed681ead1433c1b5e3ec61542e8
-        sourceBlobDigest: sha256:41ef329568aa8770908b9d44d59fd89e7afdc8cbea1d2e8bf1db6e991f78480f
+        sourceRevisionDigest: sha256:966a2eb5f76b94c9106a0ccab5ba21ccf2e6f8949fbed8eba9634f6d4d480fd7
+        sourceBlobDigest: sha256:ffb0b085fa505f6e831c5f5217129f6a05c4b4c1e255ac0fe891955f3776ed1c
         tags:
             - latest
             - v1
@@ -17,10 +17,10 @@ targets:
     ttd-workflows:
         source: Workflows API
         sourceNamespace: workflows-api
-        sourceRevisionDigest: sha256:ca9f352f8d4b84c1878e6da0ecba88c244469ed681ead1433c1b5e3ec61542e8
-        sourceBlobDigest: sha256:41ef329568aa8770908b9d44d59fd89e7afdc8cbea1d2e8bf1db6e991f78480f
+        sourceRevisionDigest: sha256:966a2eb5f76b94c9106a0ccab5ba21ccf2e6f8949fbed8eba9634f6d4d480fd7
+        sourceBlobDigest: sha256:ffb0b085fa505f6e831c5f5217129f6a05c4b4c1e255ac0fe891955f3776ed1c
         codeSamplesNamespace: workflows-api-go-code-samples
-        codeSamplesRevisionDigest: sha256:3ee8039e0dcc14fab887aef52822bb44d4ae9ab7be524c14d8569c37d2d81546
+        codeSamplesRevisionDigest: sha256:7eab37f773d7ad4a2a52e83a2303e86f8f2eb04439d7919d66d00119422f9dbe
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

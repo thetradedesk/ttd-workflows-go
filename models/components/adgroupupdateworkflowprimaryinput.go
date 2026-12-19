@@ -10,8 +10,13 @@ type AdGroupUpdateWorkflowPrimaryInput struct {
 	MaxBidCPMInAdvertiserCurrency  *float64                               `json:"maxBidCPMInAdvertiserCurrency,omitempty"`
 	AudienceTargeting              *AdGroupWorkflowAudienceTargetingInput `json:"audienceTargeting,omitempty"`
 	RoiGoal                        *AdGroupWorkflowROIGoalInput           `json:"roiGoal,omitempty"`
-	CreativeIds                    []string                               `json:"creativeIds,omitempty"`
+	CustomLabels                   []string                               `json:"customLabels,omitempty"`
 	AssociatedBidLists             []AdGroupWorkflowAssociateBidListInput `json:"associatedBidLists,omitempty"`
+	BidListsToAddOrUpdate          []AdGroupWorkflowAssociateBidListInput `json:"bidListsToAddOrUpdate,omitempty"`
+	BidListIdsToRemove             []string                               `json:"bidListIdsToRemove,omitempty"`
+	CreativeIds                    []string                               `json:"creativeIds,omitempty"`
+	CreativeIdsToAdd               []string                               `json:"creativeIdsToAdd,omitempty"`
+	CreativeIdsToRemove            []string                               `json:"creativeIdsToRemove,omitempty"`
 	Name                           *string                                `json:"name,omitempty"`
 	Channel                        *AdGroupChannel                        `json:"channel,omitempty"`
 	FunnelLocation                 *AdGroupFunnelLocation                 `json:"funnelLocation,omitempty"`
@@ -67,11 +72,11 @@ func (a *AdGroupUpdateWorkflowPrimaryInput) GetRoiGoal() *AdGroupWorkflowROIGoal
 	return a.RoiGoal
 }
 
-func (a *AdGroupUpdateWorkflowPrimaryInput) GetCreativeIds() []string {
+func (a *AdGroupUpdateWorkflowPrimaryInput) GetCustomLabels() []string {
 	if a == nil {
 		return nil
 	}
-	return a.CreativeIds
+	return a.CustomLabels
 }
 
 func (a *AdGroupUpdateWorkflowPrimaryInput) GetAssociatedBidLists() []AdGroupWorkflowAssociateBidListInput {
@@ -79,6 +84,41 @@ func (a *AdGroupUpdateWorkflowPrimaryInput) GetAssociatedBidLists() []AdGroupWor
 		return nil
 	}
 	return a.AssociatedBidLists
+}
+
+func (a *AdGroupUpdateWorkflowPrimaryInput) GetBidListsToAddOrUpdate() []AdGroupWorkflowAssociateBidListInput {
+	if a == nil {
+		return nil
+	}
+	return a.BidListsToAddOrUpdate
+}
+
+func (a *AdGroupUpdateWorkflowPrimaryInput) GetBidListIdsToRemove() []string {
+	if a == nil {
+		return nil
+	}
+	return a.BidListIdsToRemove
+}
+
+func (a *AdGroupUpdateWorkflowPrimaryInput) GetCreativeIds() []string {
+	if a == nil {
+		return nil
+	}
+	return a.CreativeIds
+}
+
+func (a *AdGroupUpdateWorkflowPrimaryInput) GetCreativeIdsToAdd() []string {
+	if a == nil {
+		return nil
+	}
+	return a.CreativeIdsToAdd
+}
+
+func (a *AdGroupUpdateWorkflowPrimaryInput) GetCreativeIdsToRemove() []string {
+	if a == nil {
+		return nil
+	}
+	return a.CreativeIdsToRemove
 }
 
 func (a *AdGroupUpdateWorkflowPrimaryInput) GetName() *string {
