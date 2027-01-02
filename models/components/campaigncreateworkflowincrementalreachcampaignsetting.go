@@ -3,13 +3,13 @@
 package components
 
 type CampaignCreateWorkflowIncrementalReachCampaignSetting struct {
-	ISpotReachSetting     *IncrementalReachBrandInput `json:"iSpotReachSetting,omitempty"`
+	ISpotReachSetting     *ISpotReachSettingInput     `json:"iSpotReachSetting,omitempty"`
 	RealyticsReachSetting *RealyticsReachSettingInput `json:"realyticsReachSetting,omitempty"`
 	TvSquaredReachSetting *IncrementalReachBrandInput `json:"tvSquaredReachSetting,omitempty"`
 	SambaAuReachSetting   *IncrementalReachBrandInput `json:"sambaAuReachSetting,omitempty"`
 }
 
-func (c *CampaignCreateWorkflowIncrementalReachCampaignSetting) GetISpotReachSetting() *IncrementalReachBrandInput {
+func (c *CampaignCreateWorkflowIncrementalReachCampaignSetting) GetISpotReachSetting() *ISpotReachSettingInput {
 	if c == nil {
 		return nil
 	}

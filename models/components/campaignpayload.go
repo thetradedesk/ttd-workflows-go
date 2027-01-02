@@ -3,8 +3,9 @@
 package components
 
 type CampaignPayload struct {
-	Campaign *CampaignWorkflow `json:"campaign,omitempty"`
-	AdGroups []AdGroupWorkflow `json:"adGroups,omitempty"`
+	Campaign         *CampaignWorkflow `json:"campaign,omitempty"`
+	AdGroups         []AdGroupWorkflow `json:"adGroups,omitempty"`
+	UnreadAdGroupIds []string          `json:"unreadAdGroupIds,omitempty"`
 }
 
 func (c *CampaignPayload) GetCampaign() *CampaignWorkflow {
@@ -19,4 +20,11 @@ func (c *CampaignPayload) GetAdGroups() []AdGroupWorkflow {
 		return nil
 	}
 	return c.AdGroups
+}
+
+func (c *CampaignPayload) GetUnreadAdGroupIds() []string {
+	if c == nil {
+		return nil
+	}
+	return c.UnreadAdGroupIds
 }
